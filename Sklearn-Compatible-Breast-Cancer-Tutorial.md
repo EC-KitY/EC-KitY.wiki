@@ -198,9 +198,12 @@ so in this place we will choose the direction the evolution will go towards.
 
 ###context?
 ```
-### _evaluate_individual
+## Evaluating Individuals
+When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
+
 We measure how close an individual to the target function by calculating the mean absolute error between
-the true class score (_y_true=self.y_) to the individual score (_y_pred = self.classify_individual(individual))_).
+the true class score (`y_true=self.y`) to the individual score (`y_pred = self.classify_individual(individual))`).
+
 The _classify_individual_ function executes the individual and classify to class 1 or 0 by the CLASSIFICATION_THRESHOLD
 which is 0 in our case.
 
