@@ -44,8 +44,10 @@ and its leavess (terminal set) will be the vars x0, x1, ..., x9 since we generat
 on the features vector.
 We created the database using _load_breast_cancer_ from sci-kit learn which you can read more about [here](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html).
 
-An example a possible individual:
+An example of a possible individual:
+
 ![image](https://user-images.githubusercontent.com/62753120/163421025-e7664205-ea12-4c3c-9df5-9f7efbd4e401.png)
+
 ## Initializing the Evolution
 The Evolution object is the main part of the experiment, it gets the parameters of
 the experiment and runs the evolution process.
