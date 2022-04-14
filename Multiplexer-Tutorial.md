@@ -286,6 +286,7 @@ class MuxEvaluator(SimpleIndividualEvaluator):
 
 ## Evaluating Individuals
 When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
+
 For a given Individual (specifically in this case, a given GP tree), this Evaluator will execute it
 with all possible input combinations, then compare the results to the ideal Multiplexer gate.
 The fitness value will be the accuracy score of that comparison, ranges from 0 (all outputs differ) to 1 (exact same outputs).
