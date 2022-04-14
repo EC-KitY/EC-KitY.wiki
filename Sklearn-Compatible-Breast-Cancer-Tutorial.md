@@ -27,7 +27,7 @@ from eckity.termination_checkers.threshold_from_target_termination_checker impor
 from eckity.sklearn_compatible.classification_evaluator import ClassificationEvaluator
 ```
 Now we can create our experiment, first we will the create the functions and the terminals sets, in addition
-we will create our dataset using SKlearn.
+we will create our dataset using sklearn.
 ### Creating the tree node sets and database
 ```python
 X, y = load_breast_cancer(return_X_y=True)
@@ -42,7 +42,7 @@ X, y = load_breast_cancer(return_X_y=True)
 Our tree individuals will contain some common mathematical functions as internal nodes (function set)
 and its leavess (terminal set) will be the vars x0, x1, ..., x9 since we generated them using _create_terminal_set(X)_ 
 on the features vector.
-We created the database using _load_breast_cancer_ from sickit learn which you can read more about [here](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html).
+We created the database using _load_breast_cancer_ from sci-kit learn which you can read more about [here](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html).
 
 An example a possible individual:
 ```mermaid
