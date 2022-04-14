@@ -1,9 +1,9 @@
 ## Preview
-In this example we will solve the Multiplexer GP problem using EC-KitY.
+In this example we solve the Multiplexer problem with GP, using EC-KitY.
 
 ## Setting the experiment
-First, we will need to import the parts we would want to use in our experiment,
-if you are not familiar with the information of the basic parts we recommend reading
+First, we need to import the components we want to use in our experiment.
+If you are not familiar with the basic components we recommend reading
 My first evolution experiment tutorial [here]().
 ```python
 from time import time
