@@ -76,16 +76,9 @@ terminal_set = create_terminal_set(X)
 ```
 
 An example of two possible individuals:
-```mermaid
-graph TD
-+ --> x;
-+ --> 1;
-div --> mul
-mul --> z
-mul --> y
-div --> -1
 
-```
+![image](https://user-images.githubusercontent.com/62753120/163421474-471894b8-e6a5-45ba-9073-5ca4ae36e084.png)
+
 ## Initializing the Evolution
 The Evolution object is the main part of the experiment, it gets the parameters of
 the experiment and runs the evolution process.
