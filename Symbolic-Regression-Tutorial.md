@@ -1,4 +1,3 @@
-# Symbolic Regression example
 ## Preview
 In this example we will solve the Symbolic regression problem using our library.
 
