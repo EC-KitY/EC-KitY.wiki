@@ -191,19 +191,48 @@ print(f'algo.execute(x=2,y=3,z=4): {algo.execute(x=2, y=3, z=4)}')
 # Sklearn-Compatible Classification Evaluator
 The problem defined above is a sklearn mode classification problem, so we will use a specific Sklearn-compatible classification evaluator to compute the fitness of the individuals in this experiment.
 
-## Evaluating Individuals
-We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
-
 We keep the X matrix and y vector used in the training phase.
 Those parameters can be passed either in the constructor, or using the `set_context` method.
+
+```python
+class ClassificationEvaluator(SimpleIndividualEvaluator):
+    """
+    Class to compute the fitness of an individual in classification problems.
+    """
+
+    def __init__(self, X=None, y=None):
+        super().__init__()
+        self.X = X
+        self.y = y
+
+    def set_context(self, context):
+        """
+        Receive X and y values and assign them to X and y fields.
+
+        Parameters
+        ----------
+        context: tuple. first element is a numpy array of size (n_samples, n_features),
+                        and the second element is a numpy array of size (n_samples, 1) or (n_samples,)
+            X matrix and y vector, either (X_train, y_train) or (X_test, y_test), depending on the evolution stage
+
+        Returns
+        -------
+        None.
+        """
+        self.X = context[0]
+        self.y = context[1]
+```
+
+## Evaluating Individuals
+We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
 
 We measure how close an individual to the target function by calculating the mean absolute error between
 the true class score (`y_true=self.y`) to the individual score (`y_pred = self.classify_individual(individual))`).
 
-The _classify_individual_ function executes the individual and classify to class 1 or 0 by the CLASSIFICATION_THRESHOLD
+The `classify_individual` function executes the individual and classify to class 1 or 0 by the CLASSIFICATION_THRESHOLD
 which is 0 in our case.
 
-The _individual.execute_ function runs the tree recursively with the given parameters which in our example
+The `individual.execute` function runs the tree recursively with the given parameters which in our example
 will return the individual function result.
 ```python
 def _evaluate_individual(self, individual):
