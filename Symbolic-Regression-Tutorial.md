@@ -34,16 +34,9 @@ Our tree individuals will contain some common mathematical functions as internal
 and its leavess (terminal set) will be the vars x, y, z or the constant numbers 0, 1 or -1.
 
 An example of two possible individuals:
-```mermaid
-graph TD
-+ --> x;
-+ --> 1;
-div --> mul
-mul --> z
-mul --> y
-div --> -1
 
-```
+![image](https://user-images.githubusercontent.com/62753120/163423348-a60abee0-f1c5-4de7-a63c-a7e6807bc859.png)
+
 ## Initializing the Evolution
 The Evolution object is the main part of the experiment, it gets the parameters of
 the experiment and runs the evolution process.
@@ -205,7 +198,9 @@ class SymbolicRegressionEvaluator(SimpleIndividualEvaluator):
         self.df = pd.DataFrame(data, columns=['x', 'y', 'z'])
         self.df['target'] = _target_func(self.df['x'], self.df['y'], self.df['z'])
 ```
-### _evaluate_individual
+### Evaluating Individuals
+When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
+
 We measure how close an individual to the target function by calculating the mean absolute error between
 the target function score (_self.df[target]_) to the individual score (_individual.execute(x=x, y=y, z=z)_)
 on the same data frame we defined above.
