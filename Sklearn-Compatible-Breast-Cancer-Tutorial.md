@@ -192,14 +192,14 @@ pre-defined threshold), we can execute the algorithm to check the evolution resu
 print(f'algo.execute(x=2,y=3,z=4): {algo.execute(x=2, y=3, z=4)}')
 ```
 
-# The Symbolic Regression Evaluator
-This is where the magic happends, the Evaluator is the object who evaluate the individual fitness,
-so in this place we will choose the direction the evolution will go towards.
+# Sklearn-Compatible Classification Evaluator
+The problem defined above is a sklearn mode classification problem, so we will use a specific Sklearn-compatible classification evaluator to compute the fitness of the individuals in this experiment.
 
-###context?
-```
 ## Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
+We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
+
+We keep the X matrix and y vector used in the training phase.
+Those parameters can be passed either in the constructor, or using the `set_context` method.
 
 We measure how close an individual to the target function by calculating the mean absolute error between
 the true class score (`y_true=self.y`) to the individual score (`y_pred = self.classify_individual(individual))`).
