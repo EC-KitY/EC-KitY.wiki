@@ -288,7 +288,9 @@ class RegressionEvaluator(SimpleIndividualEvaluator):
     self.X = context[0]
     self.y = context[1]
 ```
-## _evaluate_individual
+## Evaluating Individuals
+We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
+
 We measure how close an individual to the target function by calculating the mean absolute error between
 the y_train vector (`self.y`) to the individual score (`individual.execute(self.X)`)
 on the given X_train.
