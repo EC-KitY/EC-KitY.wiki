@@ -37,14 +37,9 @@ Our tree individuals will have some common logical functions
 and its leaves will be the select lines s0-s2, the input lines d0-d7 or the logical constants 0 (False) and 1 (True).
 
 An example for a possible individual representation in that manner:
-```mermaid
-graph TD
-if-then-else --> and
-and --> s0
-and --> s1
-if-then-else --> d1
-if-then-else --> d2
-```
+
+![image](https://user-images.githubusercontent.com/62753120/163422945-d433b195-9443-4797-90fb-665e181bec80.png)
+
 ### Initializing the Evolution
 The Evolution object is the main part of the experiment. It gets the parameters of
 the experiment and runs the evolution process, here is the code that sets it:
