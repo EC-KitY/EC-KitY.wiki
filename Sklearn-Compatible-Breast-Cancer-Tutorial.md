@@ -160,7 +160,7 @@ worst fitness (some fitness which is average)
 average fitness (the average fitness of the individuals)
 average size (the average tree size of the individuals) 
 ```
-###runing the experiment
+### Runing the experiment
 ```python
 classifier = SkClassifier(algo)
 
