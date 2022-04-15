@@ -2,9 +2,9 @@
 In this example we will solve the Breast Cancer classification problem using our library and Sickit Learn.
 
 ## Setting the experiment
-First, we will need to import the parts we would want to use in our experiment,
-if you are not familiar with the information of the basic parts we recommend reading
-My first evolution experiment tutorial [here]().
+First, we need to import the components we want to use in our experiment.
+If you are not familiar with the basics of evolutionary algorithms, here's a [short intro](https://drive.google.com/file/d/0B6G3tbmMcpR4WVBTeDhKa3NtQjg/view?resourcekey=0-zLNbQBpLQ7jC_HVVQGLrzA).
+
 ```python
 from time import time
 from sklearn.datasets import load_breast_cancer
