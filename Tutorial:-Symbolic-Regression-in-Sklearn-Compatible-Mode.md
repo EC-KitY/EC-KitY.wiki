@@ -1,10 +1,9 @@
 ## Preview
-In this example we will solve the Symbolic regression problem using Sklearn and EC-KitY.
+In this example we will solve the Symbolic Regression problem using Sklearn and EC-KitY.
 
 ## Setting the experiment
-First, we will need to import the parts we would want to use in our experiment,
-if you are not familiar with the information of the basic parts we recommend reading
-My first evolution experiment tutorial [here]().
+First, we need to import the components we want to use in our experiment.
+If you are not familiar with the basics of evolutionary algorithms, here's a [short intro](https://drive.google.com/file/d/0B6G3tbmMcpR4WVBTeDhKa3NtQjg/view?resourcekey=0-zLNbQBpLQ7jC_HVVQGLrzA).
 
 Import external modules:
 ```python
@@ -35,8 +34,7 @@ from eckity.sklearn_compatible.regression_evaluator import RegressionEvaluator
 ```
 
 ## Adding custom functions
-Before creating the experiment, we can define custom functions as internal GP Tree nodes. We will elaborate on that in 
-the function set section. 
+Before creating the experiment we may define custom functions as internal GP Tree nodes. More on this in the function-set section below. 
 
 ```python
 # Adding your own functions
@@ -49,16 +47,16 @@ def f_mul3(x1, x2, x3):
 ```
 
 ### Generating a regression problem
-Using Sci-kit Learn, our dataset will be a random regression problem. 
+Using scikit-learn, our dataset will be a random regression problem. 
 ```python
 # generate a random regression problem
 X, y = make_regression(n_samples=500, n_features=5)
 ```
 
-### Creating the tree node sets
-Each node in the GP tree is either a function (internal node), or a terminal (leaf).
+### Creating the set of tree nodes
+Each node in the GP tree is either a function (internal node) or a terminal (leaf).
 
-#### Function Set
+#### Function set
 ```python
 # function nodes, each has two children (which are its operands)
 function_set = [f_add, f_mul, f_sub, f_div, f_sqrt, f_log, f_abs, f_max, f_min, f_inv, f_neg]
@@ -66,9 +64,10 @@ function_set = [f_add, f_mul, f_sub, f_div, f_sqrt, f_log, f_abs, f_max, f_min, 
 
 Our tree individuals will contain some common mathematical functions as internal nodes.
 
-#### Terminal Set
-The inner nodes (terminal set) will be the vars x, y, z or the constant numbers 0, 1 or -1.
-In Sklearn setting we will generate the terminal set automatically, by the number of features.
+#### Terminal set
+The inner nodes (terminal set) will be the vars x, y, z, or the constant numbers 0, 1 or -1.
+When EC-KitY is used in sklearn mode, we will generate the terminal set automatically, by referring to the number of features.
+
 ```python
 # Automatically generate a terminal set.
 # Since there are 5 features, set terminal_set to: ['x0', 'x1', 'x2', 'x3', 'x4']
@@ -79,11 +78,10 @@ An example of two possible individuals:
 
 ![image](https://user-images.githubusercontent.com/62753120/163421474-471894b8-e6a5-45ba-9073-5ca4ae36e084.png)
 
-## Initializing the Evolution
-The Evolution object is the main part of the experiment, it gets the parameters of
-the experiment and runs the evolution process.
+## Initializing the evolutionary algorithm
+The Evolution object is the main part of the experiment. It receives the parameters of
+the experiment and runs the evolutionary process.
 
-Here is the code that sets it:
 ```python
 # Initialize Simple Evolutionary Algorithm instance
     algo = SimpleEvolution(
@@ -117,22 +115,24 @@ Here is the code that sets it:
         statistics=BestAverageWorstStatistics()
     )
 ```
-Lets breakdown its parts and understand the meaning of them:
+
+Let's break down the parts and understand their meaning.
+
 ## Initializing Subpopulation
-Subpopulation is the object which holds the individuals, and the objects that are
-responsible for treating them (A Population can include a list of several
-Sub-populations, but it is not needed in our case)
+Sub-population is the object that holds the individuals, and the objects that are
+responsible for treating them (a Population can include a list of multiple
+Subpopulations but it is not needed in this case).
 
 ### Creating individuals
 Here we determined the parameters for the creation of the individuals:
-* The tree creation method is defined as Ramped Half and Half
+* The tree creation method is defined as Ramped-Half-and-Half
 * Init depth is the minimal and maximal initial tree depth
 * Function and Terminal sets are the ones defined above
 * ERC range adds a certain noise to the node values
-* Bloat control to slow down the trees' growth 
+* Bloat control is used to slow down the tree bloat
 
-Additionally, we defined the population size (i.e. the number of  individuals).
-This size remains the same during the entire evolutionary run.
+Additionally, we defined the population size (i.e., the number of  individuals).
+
 ```python
 Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
                                                         terminal_set=terminal_set,
@@ -141,26 +141,30 @@ Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
                                                         bloat_weight=0.0001),
                       population_size=1000,
 ```
+
 ### Evaluating individuals
-We define the fitness evaluation method to be a Sci-kit Learn compatible Evaluator, that fits (pun intended) to regression problems. 
-We additionally define the fitness direction - fitness is computed as Mean Absolute Error and therefore should be minimized.
+We define the fitness evaluation method to be a sklearn-compatible Evaluator, appropriate for regression problems. 
+We additionally define the fitness direction: fitness is computed as Mean Absolute Error and therefore should be minimized.
 Hence, higher fitness means higher error and is considered worse fitness.
+
 ```python
               # user-defined fitness evaluation method
               evaluator=RegressionEvaluator(),
               # minimization problem (fitness is MAE), so higher fitness is worse
               higher_is_better=False,
 ```
+
 ### Breeding process
 Now we will set the parameters for the breeding process.
-We chose an elitism rate that determines what percent of the best population's individuals 
+We chose an elitism rate that determines what percent of the population's top individuals 
 will be copied as-is to the next generation in each generation.
 
 Then, we defined genetic operators to be applied in each generation:
 * Subtree Crossover with a probability of 90%
 * Subtree Mutation with a probability of 20%
-* ERC Mutation with a probability of 5%
+* ERC Mutation with a probability of 5% (probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
 * Tournament Selection with a probability of 1 and with tournament size of 4
+
 ```python
               elitism_rate=0.05,
               # genetic operators sequence to be applied in each generation
@@ -175,15 +179,19 @@ Then, we defined genetic operators to be applied in each generation:
               ]
               ),
 ```
-We define our breeder to be the standard simple Breeder (which fits to the simple case - 1 sub-population only),
-and set max number of worker nodes to compute the fitness values.
+
+We define our breeder to be the standard simple Breeder (appropriate for the simple case of a single sub-population),
+and our max number of worker nodes to compute the fitness values is 1.
+
 ```python
         breeder=SimpleBreeder(),
         max_workers=1,
 ```
-### Termination condition and Statistics
+
+### Termination condition and statistics
 We define max number of generations (iterations).
-The Algorithm could perform early termination upon reaching fitness value such that:
+The Algorithm may terminate early upon reaching fitness value such that:
+
 `|current fitness - optimal_fitness| <= threshold`
 ```python
         max_generation=1000,
@@ -194,7 +202,7 @@ The Algorithm could perform early termination upon reaching fitness value such t
 ```
 
 Finally, we set our statistics to be the default form of best-average-worst
-statistics which prints the next format in each generation of the evolutionary run:
+statistics, which prints the next format in each generation of the evolutionary run:
 ```
 generation #(generation number)
 subpopulation #(subpopulation number)
@@ -203,8 +211,8 @@ worst fitness (some fitness which is average)
 average fitness (some fitness which is just the worst)
 ```
 
-## Sci-kit learn compatability
-After defining the Evolution, we will need to wrap it with a sci-kit learn compatible regression wrapper, 
+## Sklearn compatibility
+After defining Evolution, we will need to wrap it with a sklearn-compatible regression wrapper, 
 and split our dataset into train set and test set, using the `train_test_split` method.
 
 ```python
@@ -215,40 +223,42 @@ regressor = SkRegressor(algo)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 ```
 
-## Fitting (Evolution) Stage
-In sklearn setting, the `evolve` method is replaced by the `fit` method.
+## Fitting (Evolution) stage
+When using EC-KitY in sklearn more the `evolve` method is replaced by the `fit` method.
 
-Calling `fit` will setup the sklearn related properties, and then evolve the evolution defined above.
+Calling `fit` will set up the sklearn-related properties, and then run the evolutionary algorithm as defined above.
 ```python
     # fit the model (perform evolution process)
     regressor.fit(X_train, y_train)
 ```
-## Prediction (Execution) Stage
+
+## Prediction (Execution) stage
 After the fitting (evolution) stage has finished (either by exceeding the maximal number of generations or by reaching a
 pre-defined threshold), we can perform a prediction (execution) of the fitted (evolved) model.
 
-Notice that the algorithm contains a `best_of_run_` field. 
+Note that the algorithm contains a `best_of_run_` field. 
 
-According to a sci-kit learn convension, the underscore character at the end of the variable indicates that the model is fitted.
+According to sklearn convention the underscore character at the end of the variable indicates that it represents a state of the fitted model.
 
 We can check the performance of the model by using `regressor.predict` and computing the mean absolute error
-between the predicted values and the actual values using the test set.
+between the predicted values and the actual values, using the test set.
 ```python
-# check training set results
+
+# check training-set results
 print(f'\nbest pure fitness over training set: {algo.best_of_run_.get_pure_fitness()}')
 
-# check test set results by computing the MAE between the prediction result and the test set result
+# check test-set results by computing the MAE between the predicted result and the test-set result
 test_score = mean_absolute_error(regressor.predict(X_test), y_test)
 print(f'test score: {test_score}')
 ```
 
 # Sklearn-Compatible Regression Evaluator
-The problem defined above is a sklearn mode regression problem,
-so we will use a specific Sklearn-compatible regression evaluator to compute the fitness of the individuals in this experiment.
+The problem defined above is a sklearn-mode regression problem,
+so we will use a specific sklearn-compatible regression evaluator to compute the fitness of the individuals in this experiment.
 
 ## The Evaluator
-We extend the SimpleIndividualEvaluator which means we will have to implement the `_evaluate_individual` method.
-Instead of holding a dataframe (like in the non-sklearn mode), we keep the `X` matrix and `y` vector used in the training phase.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the `_evaluate_individual` method.
+Instead of holding a dataframe (like in non-sklearn mode), we keep the `X` matrix and `y` vectors used in the training phase.
 
 Those parameters can be passed either in the constructor, or using the `set_context` method.
 ```python
@@ -288,11 +298,12 @@ class RegressionEvaluator(SimpleIndividualEvaluator):
     self.X = context[0]
     self.y = context[1]
 ```
-## Evaluating Individuals
-We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
 
-We measure how close an individual to the target function by calculating the mean absolute error between
-the y_train vector (`self.y`) to the individual score (`individual.execute(self.X)`)
+## Evaluating individuals
+We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual method.
+
+We measure how close an individual is to the target function by calculating the mean absolute error between
+the y_train vector (`self.y`) and the individual score (`individual.execute(self.X)`)
 on the given X_train.
 
 The `individual.execute` function executes the tree recursively with the given dataset.
