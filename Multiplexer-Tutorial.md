@@ -154,14 +154,15 @@ Another possible keyword argument to the program is a seed value. This enables t
 with the same parameters.
 
 ## Evolution stage
-After setting up the evolutionary algorithm, we can finally begin the evolution:
+After setting up the evolutionary algorithm, we can finally begin the run:
 ```python
     # evolve the generated initial population
     algo.evolve()
 ```
-## Execution Stage
+
+## Execution stage
 After the evolve stage has finished (either by exceeding the maximal number of generations or by reaching a
-pre-defined threshold), we can execute the algorithm to check the evolution results:
+pre-defined threshold), we can execute the algorithm to check the evolutionary results:
 ```python
     # execute the best individual after the evolution process ends
     exec1 = algo.execute(s0=0, s1=0, s2=1, d0=0, d1=0, d2=1, d3=1, d4=1, d5=0, d6=0, d7=1)
@@ -173,17 +174,18 @@ pre-defined threshold), we can execute the algorithm to check the evolution resu
 
     print('total time:', time() - start_time)
 ```
+
 # The Multiplexer Evaluator
 
 ## What is an Evaluator?
 Problem-specific fitness evaluation method.
 
 For each problem we need to supply a mechanism to compute an individual's fitness score,
-that determines how "good" (fit) this particular individual is.
+which determines how "good" (fit) this particular individual is.
 
 Let's go through the parts of the Multiplexer problem Evaluator:
 
-Simple version evaluator (SimpleIndividualEvaluator) sub-classes compute fitness score each individual separately,
+Simple version evaluator (SimpleIndividualEvaluator) sub-classes compute fitness scores of each individual separately,
 while more complex Individual Evaluators may compute the fitness of several individuals at once.
 ```python
 from itertools import product
@@ -207,12 +209,12 @@ NUM_COLUMNS = NUM_SELECT_ENTRIES + NUM_INPUT_ENTRIES
 NUM_ROWS = 2 ** NUM_COLUMNS
 ```
 
-## Target Function
+## Target function
 
 The goal of this problem is to obtain an individual GP Tree that acts as a Multiplexer gate, 
-i.e. an individual that has the same truth table as a Multiplexer gate.
+i.e., an individual that has the same truth table as a Multiplexer gate.
 The target function is basically a function that receives values of data and select entries,
-and return the output according to a Multiplexer gate truth table.
+and returns the output according to a Multiplexer gate truth table.
 
 Ideally, a perfect GP Tree execution should be equivalent to the execution of the target function. 
 
@@ -221,7 +223,7 @@ def _target_func(s0, s1, s2, d0, d1, d2, d3, d4, d5, d6, d7):
     """
     Truth table of a 8-3 mux gate
 
-    Returns the value of d_i, where i is the decimal value of the binary number gained from joining s0, s1 and s2 digits
+    Returns the value of d_i, where i is the decimal value of the binary number obtained by joining s0, s1 and s2 digits
     (see examples below)
 
     Parameters
@@ -261,7 +263,7 @@ This truth table splits into inputs (all possible combinations of select and dat
 ```python
 class MuxEvaluator(SimpleIndividualEvaluator):
     """
-    Evaluator class for the Multiplexer problem, responsible of defining a fitness evaluation method and evaluating it
+    Evaluator class for the Multiplexer problem, responsible for defining a fitness evaluation method and evaluating it
 
     Attributes
     -------
@@ -285,17 +287,17 @@ class MuxEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
+When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, which evaluates a fitness score for an individual.
 
 For a given Individual (specifically in this case, a given GP tree), this Evaluator will execute it
 with all possible input combinations, then compare the results to the ideal Multiplexer gate.
-The fitness value will be the accuracy score of that comparison, ranges from 0 (all outputs differ) to 1 (exact same outputs).
+The fitness value will be the accuracy score of this comparison, ranging from 0 (all outputs differ) to 1 (exact same outputs).
 ```python
     def _evaluate_individual(self, individual):
         """
         Compute the fitness value of a given individual.
 
-        Fitness evaluation is done calculating the accuracy between the tree execution result and the optimal result
+        Fitness evaluation is done by calculating the accuracy through comparison of the tree execution result and the optimal result
         (multiplexer truth table).
 
         Parameters
