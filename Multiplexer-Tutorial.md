@@ -19,9 +19,10 @@ from eckity.subpopulation import Subpopulation
 from eckity.termination_checkers.threshold_from_target_termination_checker import ThresholdFromTargetTerminationChecker
 from examples.treegp.non_sklearn_mode.multiplexer.mux_evaluator import MuxEvaluator, NUM_SELECT_ENTRIES, NUM_INPUT_ENTRIES
 ```
-Now we can create our experiment. First we will the functions and the terminals sets.
-The Function Set is the set of all possible inner nodes of the tree, and the Terminal Set is the set of all the leaves in the tree.
-### Creating the tree node sets
+Now we can create our experiment. First we define the **function set** and the **terminal set**.
+The function set is the set of all possible inner nodes of the tree, and the terminal set is the set of all the leaves in the tree.
+
+### Creating the set of tree nodes
 ```python
 # The terminal set of the tree will contain the mux inputs (d0-d7 in a 8-3 mux gate),
 # 3 select lines (s0-s2 in a 8-3 mux gate) and the constants 0 and 1
@@ -29,19 +30,18 @@ select_terminals = [f's{i}' for i in range(NUM_SELECT_ENTRIES)]
 input_terminals = [f'd{i}' for i in range(NUM_INPUT_ENTRIES)]
 terminal_set = select_terminals + input_terminals + [0, 1]
 
-# Logical functions: and, or, not and if-then-else
+# Logical functions: and, or, not, and if-then-else
 function_set = [f_and, f_or, f_not, f_if_then_else]
 ```
-Our tree individuals will have some common logical functions
-and its leaves will be the select lines s0-s2, the input lines d0-d7 or the logical constants 0 (False) and 1 (True).
+Our tree individuals will have some common logical functions and its leaves will be the select lines s0-s2, the input lines d0-d7, or the logical constants 0 (False) and 1 (True).
 
-An example for a possible individual representation in that manner:
+An example for a possible individual representation in this manner:
 
 ![image](https://user-images.githubusercontent.com/62753120/163422945-d433b195-9443-4797-90fb-665e181bec80.png)
 
-### Initializing the Evolution
-The Evolution object is the main part of the experiment. It gets the parameters of
-the experiment and runs the evolution process, here is the code that sets it:
+### Initializing the evolutionary algorithm
+The Evolution object is the main part of the experiment. It receives the parameters of
+the experiment and runs the evolutionary process:
 ```python
 algo = SimpleEvolution(
         Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
@@ -73,18 +73,17 @@ algo = SimpleEvolution(
         statistics=BestAverageWorstStatistics()
     )
 ```
-Let's break down its parts and understand the meaning of them:
+Let's break down the parts and understand their meaning.
 
 ### Initializing Subpopulation
-Sub-population is the object who holds the individuals, and the objects that are
-responsible for treating them (A Population can include a list of multiple
-Sub-populations but it is not needed in our case).
+Sub-population is the object that holds the individuals, and the objects that are
+responsible for treating them (a Population can include a list of multiple
+Subpopulations but it is not needed in this case).
 
 ### Creating individuals
-Here we determined the parameters for the creation of the individuals, we have chosen to
-create ramped half and half trees with init depth of 2 to 4, we set the
+We have chosen to use ramped-half-and-half trees with init depth of 2 to 4. We set the
 tree nodes' sets to be the ones we created before, and we added bloat control in order to
-limit the tree sizes. Finally, we chose our population to contain 40 individuals in each generation.
+limit the tree sizes. Finally, we chose our population to contain 40 individuals.
 ```python
     algo = SimpleEvolution(
         Subpopulation(creators=FullCreator(init_depth=(2, 4),
@@ -93,21 +92,23 @@ limit the tree sizes. Finally, we chose our population to contain 40 individuals
                                            bloat_weight=0.00001),
                       population_size=40,
 ```
+
 ### Evaluating individuals
-Next we set the parameters for evaluation the individuals, we will elaborate on this
-later in this example.
+Next we set the parameters for evaluating the individuals. We will elaborate on this
+later on.
 ```python
               # user-defined fitness evaluation method
               evaluator=MuxEvaluator(),
               higher_is_better=True,
 ```
 ### Breeding process
-Now we will set the parameters for the breeding process, we declared that none of the individuals will be considered as elite.
+Now we will set the (hyper)parameters for the breeding process. We declared that none of the individuals will be considered as elite.
 
-Then, we defined genetic operator to be applied in each generation:
+Then, we defined the genetic operators to be applied in each generation:
 * Subtree Crossover with a probability of 80%
 * Subtree Mutation with a probability of 10%
 * Tournament Selection with a probability of 1 and with tournament size of 7
+(probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
 ```python
               elitism_rate=0.0,
               # genetic operators sequence to be applied in each generation
@@ -121,17 +122,17 @@ Then, we defined genetic operator to be applied in each generation:
               ]
               ),
 ```
-Now that we are done with our Subpopulation, we will finish setting the Evolutionary Algorithm.
+Now that we are done with our Subpopulation, we will finish setting the evolutionary algorithm.
 
-We define our breeder to be the standard simple Breeder (which fits to the simple case - 1 sub-population only),
+We define our breeder to be the standard simple Breeder (appropriate for the simple case of a single sub-population),
 and our max number of worker nodes to compute the fitness values is 1.
 ```python
         breeder=SimpleBreeder(),
         max_workers=1,
 ```
-### Termination condition and Statistics
+### Termination condition and statistics
 We define max number of generations (iterations).
-The Algorithm could perform early termination upon reaching fitness value such that:
+The Algorithm may terminate early upon reaching fitness value such that:
 `|current fitness - optimal_fitness| <= threshold`
 ```python
         max_generation=40,
@@ -149,11 +150,11 @@ worst fitness (some fitness which is average)
 average fitness (some fitness which is just the worst)
 ```
 
-Another possible keyword argument to the program is a seed value. This enables same results of different runs
+Another possible keyword argument to the program is a seed value. This enables to replicate results across different runs
 with the same parameters.
 
-## Evolution Stage
-After setting up the Evolutionary Algorithm, we can finally begin the evolution:
+## Evolution stage
+After setting up the evolutionary algorithm, we can finally begin the evolution:
 ```python
     # evolve the generated initial population
     algo.evolve()
