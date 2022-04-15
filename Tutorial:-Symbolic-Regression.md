@@ -2,9 +2,9 @@
 In this example we will solve the Symbolic regression problem using our library.
 
 ## Setting the experiment
-First, we will need to import the parts we would want to use in our experiment,
-if you are not familiar with the information of the basic parts we recommend reading
-My first evolution experiment tutorial [here]().
+First, we need to import the components we want to use in our experiment.
+If you are not familiar with the basics of evolutionary algorithms, here's a [short intro](https://drive.google.com/file/d/0B6G3tbmMcpR4WVBTeDhKa3NtQjg/view?resourcekey=0-zLNbQBpLQ7jC_HVVQGLrzA).
+
 ```python
 from eckity.algorithms.simple_evolution import SimpleEvolution
 from eckity.breeders.simple_breeder import SimpleBreeder
@@ -20,8 +20,11 @@ from eckity.subpopulation import Subpopulation
 from eckity.termination_checkers.threshold_from_target_termination_checker import ThresholdFromTargetTerminationChecker
 from examples.treegp.non_sklearn_mode.symbolic_regression.sym_reg_evaluator import SymbolicRegressionEvaluator
 ```
-Now we can create our experiment, first we will the functions and the terminals sets.
-### Creating the tree node sets
+
+Now we can create our experiment. First we define the **function set** and the **terminal set**.
+The function set is the set of all possible inner nodes of the tree, and the terminal set is the set of all the leaves in the tree.
+
+### Creating the set of tree nodes
 ```python
 # each node of the GP tree is either a terminal or a function
 # function nodes, each has two children (which are its operands)
@@ -30,18 +33,18 @@ function_set = [f_add, f_mul, f_sub, f_div, f_sqrt, f_log, f_abs, f_max, f_min, 
 # terminal set, consisted of variables and constants
 terminal_set = ['x', 'y', 'z', 0, 1, -1]
 ```
+
 Our tree individuals will contain some common mathematical functions as internal nodes (function set)
-and its leavess (terminal set) will be the vars x, y, z or the constant numbers 0, 1 or -1.
+and its leaves (terminal set) will be the vars x, y, z, or the constant numbers 0, 1 or -1.
 
 An example of two possible individuals:
 
 ![image](https://user-images.githubusercontent.com/62753120/163423348-a60abee0-f1c5-4de7-a63c-a7e6807bc859.png)
 
-## Initializing the Evolution
-The Evolution object is the main part of the experiment, it gets the parameters of
-the experiment and runs the evolution process.
+## Initializing the evolutionary algorithm
+The Evolution object is the main part of the experiment. It receives the parameters of
+the experiment and runs the evolutionary process:
 
-Here is the code that sets it:
 ```python
 algo = SimpleEvolution(
         Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
@@ -73,11 +76,13 @@ algo = SimpleEvolution(
         statistics=BestAverageWorstStatistics()
     )
 ```
-Lets breakdown its parts and understand the meaning of them:
+
+Let's break down the parts and understand their meaning.
+
 ## Initializing Subpopulation
-Subpopulation is the object which holds the individuals, and the objects that are
-responsible for treating them (A Population can include a list of several
-Sub-populations, but it is not needed in our case)
+Sub-population is the object that holds the individuals, and the objects that are
+responsible for treating them (a Population can include a list of multiple
+Subpopulations but it is not needed in this case).
 
 ### Creating individuals
 Here we determined the parameters for the creation of the individuals. We have chosen to
@@ -91,23 +96,27 @@ Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
                                                 bloat_weight=0.0001),
               population_size=200,
 ```
+
 ### Evaluating individuals
-Next we set the parameters for evaluation the individuals, we will elaborate on this
-later in this example.
+Next we set the parameters for evaluating the individuals. We will elaborate on this
+later on.
+
 ```python
               # user-defined fitness evaluation method
               evaluator=SymbolicRegressionEvaluator(),
               higher_is_better=False,
 ```
+
 ### Breeding process
-Now we will set the parameters for the breeding process, we chose an elitism rate that determines what percent of the best population's individuals 
+Now we will set the (hyper)parameters for the breeding process. We chose an elitism rate that determines what percent of the population's top individuals 
 will be copied as-is to the next generation in each generation.
 
 Then, we defined genetic operators to be applied in each generation:
 * Subtree Crossover with a probability of 90%
 * Subtree Mutation with a probability of 20%
-* ERC Mutation with a probability of 5%
+* ERC Mutation with a probability of 5% (probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
 * Tournament Selection with a probability of 1 and with tournament size of 4
+
 ```python
               elitism_rate=0.05,
               # genetic operators sequence to be applied in each generation
@@ -120,15 +129,19 @@ Then, we defined genetic operators to be applied in each generation:
                   (TournamentSelection(tournament_size=4, higher_is_better=False), 1)]
               )
 ```
-We define our breeder to be the standard simple Breeder (which fits to the simple case - 1 sub-population only),
+
+We define our breeder to be the standard simple Breeder (appropriate for the simple case of a single sub-population),
 and our max number of worker nodes to compute the fitness values is 4.
+
 ```python
         breeder=SimpleBreeder(),
         max_workers=4,
 ```
-### Termination condition and Statistics
+
+### Termination condition and statistics
 We define max number of generations (iterations).
-The Algorithm could perform early termination upon reaching fitness value such that:
+The Algorithm may terminate early upon reaching fitness value such that:
+
 `|current fitness - optimal_fitness| <= threshold`
 ```python
         max_generation=500,
@@ -139,7 +152,8 @@ The Algorithm could perform early termination upon reaching fitness value such t
 ```
 
 Finally, we set our statistics to be the default form of best-average-worst
-statistics which prints the next format in each generation of the evolutionary run:
+statistics, which prints the next format in each generation of the evolutionary run:
+
 ```
 generation #(generation number)
 subpopulation #(subpopulation number)
@@ -148,28 +162,32 @@ worst fitness (some fitness which is average)
 average fitness (some fitness which is just the worst)
 ```
 
-## Evolution Stage
-After setting up the Evolutionary Algorithm, we can finally begin the evolution:
+## Evolution stage
+After setting up the evolutionary algorithm, we can finally begin the run:
+
 ```python
     # evolve the generated initial population
     algo.evolve()
 ```
-## Execution Stage
+
+## Execution stage
 After the evolve stage has finished (either by exceeding the maximal number of generations or by reaching a
-pre-defined threshold), we can execute the algorithm to check the evolution results:
+pre-defined threshold), we can execute the algorithm to check the evolutionary results:
+
 ```python
-# execute the best individual after the evolution process ends, by assigning numeric values to the variable
+# execute the best individual after the evolutionary process ends, by assigning numeric values to the variable
 # terminals in the tree
 print(f'algo.execute(x=2,y=3,z=4): {algo.execute(x=2, y=3, z=4)}')
 ```
 
 # The Symbolic Regression Evaluator
-This is where the magic happends, the Evaluator is the object who evaluate the individual fitness,
-so in this place we will choose the direction the evolution will go towards.
+This is where the magic happens, the Evaluator is the object that evaluates the individual fitness,
+so here we will choose the direction towards which evolution will progress.
 
 ### Target function
-In our example we would like our individual to be as close as possible to a function, here we
-define what function will it be.
+In our example we would like our individual to be as close as possible to a function, here 
+defined as:
+
 ```python
 def _target_func(x, y, z):
     """
@@ -180,9 +198,11 @@ def _target_func(x, y, z):
         Values to the parameters of the function.
     return x + 2 * y + 3 * z
 ```
+
 ### The Evaluator
-We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual,
-and we create a DataFrame with 200 rows of the x, y, z parameters and the target function value.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual.
+We further create a DataFrame with 200 rows for the x, y, z parameters and the target function value:
+
 ```python
 class SymbolicRegressionEvaluator(SimpleIndividualEvaluator):
     """
@@ -198,15 +218,17 @@ class SymbolicRegressionEvaluator(SimpleIndividualEvaluator):
         self.df = pd.DataFrame(data, columns=['x', 'y', 'z'])
         self.df['target'] = _target_func(self.df['x'], self.df['y'], self.df['z'])
 ```
-### Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, that evaluates a fitness score for an individual.
 
-We measure how close an individual to the target function by calculating the mean absolute error between
-the target function score (_self.df[target]_) to the individual score (_individual.execute(x=x, y=y, z=z)_)
+### Evaluating Individuals
+When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, which evaluates a fitness score for an individual.
+
+We measure how close an individual is to the target function by calculating the mean absolute error between
+the target function score (_self.df[target]_) and the individual score (_individual.execute(x=x, y=y, z=z)_)
 on the same data frame we defined above.
 
-The _individual.execute_ function runs the tree recursively with the given parameters which in our example
+The _individual.execute_ function runs the tree recursively with the given parameters, which in our example
 will return the individual function result.
+
 ```python
     def _evaluate_individual(self, individual):
         x, y, z = self.df['x'], self.df['y'], self.df['z']
