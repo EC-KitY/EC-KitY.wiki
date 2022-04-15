@@ -106,9 +106,9 @@ Now we will set the (hyper)parameters for the breeding process. We declared that
 
 Then, we defined the genetic operators to be applied in each generation:
 * Subtree Crossover with a probability of 80%
-* Subtree Mutation with a probability of 10%
+* Subtree Mutation with a probability of 10% (probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
 * Tournament Selection with a probability of 1 and with tournament size of 7
-(probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
+
 ```python
               elitism_rate=0.0,
               # genetic operators sequence to be applied in each generation
