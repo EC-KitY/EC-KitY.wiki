@@ -186,7 +186,7 @@ classifier = SkClassifier(algo)
     print(f'test score: {test_score}')
 ```
 
-## Evolution Stage
+## Evolution stage
 After setting up the evolutionary algorithm, we can finally begin the run:
 ```python
     # evolve the generated initial population
