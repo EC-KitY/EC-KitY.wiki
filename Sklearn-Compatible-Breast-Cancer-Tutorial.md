@@ -26,9 +26,11 @@ from eckity.termination_checkers.threshold_from_target_termination_checker impor
 # Adding your own functions
 from eckity.sklearn_compatible.classification_evaluator import ClassificationEvaluator
 ```
-Now we can create our experiment, first we will the create the functions and the terminals sets, in addition
-we will create our dataset using sklearn.
-### Creating the tree node sets and database
+Now we can create our experiment. First we define the **function set** and the **terminal set**.
+The function set is the set of all possible inner nodes of the tree, and the terminal set is the set of all the leaves in the tree.
+In addition we will create our dataset using sklearn.
+
+### Creating the set of tree nodes
 ```python
 X, y = load_breast_cancer(return_X_y=True)
 
@@ -39,20 +41,20 @@ X, y = load_breast_cancer(return_X_y=True)
     # Define function set
     function_set = [f_add, f_mul, f_sub, f_div, f_sqrt, f_log, f_abs, f_neg, f_inv, f_max, f_min]
 ```
-Our tree individuals will contain some common mathematical functions as internal nodes (function set)
-and its leavess (terminal set) will be the vars x0, x1, ..., x9 since we generated them using _create_terminal_set(X)_ 
+
+Our tree individuals will contain some common mathematical functions as internal nodes (function set),
+and the leaves (terminal set) will be the vars x0, x1, ..., x9 since we generated them using _create_terminal_set(X)_ 
 on the features vector.
-We created the database using _load_breast_cancer_ from sci-kit learn which you can read more about [here](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html).
+We created the dataset using _load_breast_cancer_ from scikit-learn, which you can read more about [here](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html).
 
 An example of a possible individual:
 
 ![image](https://user-images.githubusercontent.com/62753120/163421025-e7664205-ea12-4c3c-9df5-9f7efbd4e401.png)
 
 ## Initializing the Evolution
-The Evolution object is the main part of the experiment, it gets the parameters of
-the experiment and runs the evolution process.
+The Evolution object is the main part of the experiment. It receives the parameters of
+the experiment and runs the evolutionary process:
 
-Here is the code that sets it:
 ```python
 algo = SimpleEvolution(
         Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
@@ -82,17 +84,20 @@ algo = SimpleEvolution(
         statistics=BestAverageWorstSizeTreeStatistics()
     )
 ```
-Lets breakdown its parts and understand the meaning of them:
+
+Let's break down the parts and understand their meaning.
+
 ## Initializing Subpopulation
-Subpopulation is the object which holds the individuals, and the objects that are
-responsible for treating them (A Population can include a list of several
-Sub-populations, but it is not needed in our case)
+Sub-population is the object that holds the individuals, and the objects that are
+responsible for treating them (a Population can include a list of multiple
+Subpopulations but it is not needed in this case).
 
 ### Creating individuals
-Here we determined the parameters for the creation of the individuals. We have chosen to
-create ramped half and half trees with init depth of 2 to 4, we set the
-tree nodes' sets to be the ones we created before, we added bloat values in order to
-slow down the trees growth, and we chose our population to contain 1000 individuals.
+We have chosen to use ramped-half-and-half trees with init depth of 2 to 4. We set the
+tree nodes' sets to be the ones we created before, and we added bloat control in order to
+limit the tree sizes. We added a bloat penalty in order to slow down tree growth, 
+and we set our population to contain 1000 individuals.
+
 ```python
 Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
                                                         terminal_set=terminal_set,
@@ -100,23 +105,27 @@ Subpopulation(creators=RampedHalfAndHalfCreator(init_depth=(2, 4),
                                                         bloat_weight=0.0001),
                       population_size=1000,
 ```
+
 ### Evaluating individuals
-Next we set the parameters for evaluation the individuals, we will elaborate on this
-later in this example.
+Next we set the parameters for evaluating the individuals. We will elaborate on this
+later on.
+
 ```python
               # user-defined fitness evaluation method
               evaluator=ClassificationEvaluator(),
               # maximization problem (fitness is accuracy), so higher fitness is better
               higher_is_better=True,
 ```
+
 ### Breeding process
-Now we will set the parameters for the breeding process, we chose an elitism rate that determines what percent of the best population's individuals 
-will be copied as-is to the next generation in each generation.
+Now we will set the (hyper)parameters for the breeding process. We chose an elitism rate that determines what percent of the population's top individuals will be copied as-is to the next generation in each generation.
 
 Then, we defined genetic operators to be applied in each generation:
 * Subtree Crossover with a probability of 90%
-* Subtree Mutation with a probability of 20%
+* Subtree Mutation with a probability of 20% (probabilities don't sum to 1 since operators are simply applied sequentially, in a pipeline manner)
 * Tournament Selection with a probability of 1 and with tournament size of 4
+
+
 ```python
               elitism_rate=0.05,
               # genetic operators sequence to be applied in each generation
@@ -129,15 +138,18 @@ Then, we defined genetic operators to be applied in each generation:
                   (TournamentSelection(tournament_size=4, higher_is_better=True), 1)]),
               )
 ```
-We define our breeder to be the standard simple Breeder (which fits to the simple case - 1 sub-population only),
+
+We define our breeder to be the standard simple Breeder (appropriate for the simple case of a single sub-population),
 and our max number of worker nodes to compute the fitness values is 1.
+
 ```python
         breeder=SimpleBreeder(),
         max_workers=1,
 ```
-### Termination condition and Statistics
+
+### Termination condition and statistics
 We define max number of generations (iterations).
-The Algorithm could perform early termination upon reaching fitness value such that:
+The Algorithm may terminate early upon reaching fitness value such that:
 `|current fitness - optimal_fitness| <= threshold`
 ```python
         max_generation=1000,
@@ -146,7 +158,7 @@ The Algorithm could perform early termination upon reaching fitness value such t
     )
 ```
 
-Finally, we set our statistics to be the default form of best-average-worst-Tree
+Finally, we set our statistics to be the default form of best-average-worst
 statistics which prints the next format in each generation of the evolutionary run:
 ```
 generation #(generation number)
@@ -173,23 +185,25 @@ classifier = SkClassifier(algo)
     test_score = accuracy_score(classifier.predict(X_test), y_test)
     print(f'test score: {test_score}')
 ```
+
 ## Evolution Stage
-After setting up the Evolutionary Algorithm, we can finally begin the evolution:
+After setting up the evolutionary algorithm, we can finally begin the run:
 ```python
     # evolve the generated initial population
     algo.evolve()
 ```
-## Execution Stage
+
+## Execution stage
 After the evolve stage has finished (either by exceeding the maximal number of generations or by reaching a
-pre-defined threshold), we can execute the algorithm to check the evolution results:
+pre-defined threshold), we can execute the algorithm to check the evolutionary results:
 ```python
-# execute the best individual after the evolution process ends, by assigning numeric values to the variable
+# execute the best individual after the evolutionary process ends, by assigning numeric values to the variable
 # terminals in the tree
 print(f'algo.execute(x=2,y=3,z=4): {algo.execute(x=2, y=3, z=4)}')
 ```
 
 # Sklearn-Compatible Classification Evaluator
-The problem defined above is a sklearn mode classification problem, so we will use a specific Sklearn-compatible classification evaluator to compute the fitness of the individuals in this experiment.
+The problem defined above is an **sklearn mode** classification problem, so we will use a specific sklearn-compatible classification evaluator to compute the fitness of the individuals in this experiment.
 
 We keep the X matrix and y vector used in the training phase.
 Those parameters can be passed either in the constructor, or using the `set_context` method.
@@ -224,16 +238,17 @@ class ClassificationEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating Individuals
-We extend the SimpleIndividualEvaluator which means we will have to implement the _evaluate_individual method.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual method.
 
-We measure how close an individual to the target function by calculating the mean absolute error between
-the true class score (`y_true=self.y`) to the individual score (`y_pred = self.classify_individual(individual))`).
+We measure how close an individual is to the target function by calculating the mean absolute error between
+the true class score (`y_true=self.y`) and the individual score (`y_pred = self.classify_individual(individual))`).
 
-The `classify_individual` function executes the individual and classify to class 1 or 0 by the CLASSIFICATION_THRESHOLD
+The `classify_individual` function executes the individual and classifies into class 1 or class 0 by referring to the CLASSIFICATION_THRESHOLD,
 which is 0 in our case.
 
-The `individual.execute` function runs the tree recursively with the given parameters which in our example
+The `individual.execute` function runs the tree recursively with the given parameters, which in our example
 will return the individual function result.
+
 ```python
 def _evaluate_individual(self, individual):
     y_pred = self.classify_individual(individual)
