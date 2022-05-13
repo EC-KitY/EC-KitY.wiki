@@ -170,14 +170,14 @@ average size (the average tree size of the individuals)
 ```
 
 ## Sklearn compatibility
-After defining Evolution, we will need to wrap it with a sklearn-compatible regression wrapper, 
+After defining Evolution, we will need to wrap it with a sklearn-compatible classification wrapper, 
 and split our dataset into train set and test set, using the `train_test_split` method.
 
 ```python
     # wrap the simple evolutionary algorithm with sklearn-compatible classifier
     classifier = SkClassifier(algo)
 
-    # split regression dataset to train and test set
+    # split breast cancer dataset to train and test set
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 ```
 
