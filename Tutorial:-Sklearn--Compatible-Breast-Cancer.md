@@ -182,24 +182,8 @@ classifier = SkClassifier(algo)
     print(f'\nbest pure fitness over training set: {algo.best_of_run_.get_pure_fitness()}')
 
     # check test set results by computing the accuracy score between the prediction result and the test set result
-    test_score = accuracy_score(classifier.predict(X_test), y_test)
+    test_score = accuracy_score(y_test, classifier.predict(X_test))
     print(f'test score: {test_score}')
-```
-
-## Evolution stage
-After setting up the evolutionary algorithm, we can finally begin the run:
-```python
-    # evolve the generated initial population
-    algo.evolve()
-```
-
-## Execution stage
-After the evolve stage has finished (either by exceeding the maximal number of generations or by reaching a
-pre-defined threshold), we can execute the algorithm to check the evolutionary results:
-```python
-# execute the best individual after the evolutionary process ends, by assigning numeric values to the variable
-# terminals in the tree
-print(f'algo.execute(x=2,y=3,z=4): {algo.execute(x=2, y=3, z=4)}')
 ```
 
 # Sklearn-Compatible Classification Evaluator
