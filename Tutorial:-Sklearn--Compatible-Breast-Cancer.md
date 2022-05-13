@@ -168,16 +168,40 @@ worst fitness (some fitness which is average)
 average fitness (the average fitness of the individuals)
 average size (the average tree size of the individuals) 
 ```
-### Runing the experiment
+
+## Sklearn compatibility
+After defining Evolution, we will need to wrap it with a sklearn-compatible regression wrapper, 
+and split our dataset into train set and test set, using the `train_test_split` method.
+
 ```python
+    # wrap the simple evolutionary algorithm with sklearn-compatible classifier
     classifier = SkClassifier(algo)
 
-    # split brest cancer dataset to train and test set
+    # split regression dataset to train and test set
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+```
 
+## Fitting (Evolution) stage
+When using EC-KitY in sklearn more the `evolve` method is replaced by the `fit` method.
+
+Calling `fit` will set up the sklearn-related properties, and then run the evolutionary algorithm as defined above.
+```python
     # fit the model (perform evolution process)
     classifier.fit(X_train, y_train)
+```
 
+## Prediction (Execution) stage
+After the fitting (evolution) stage has finished (either by exceeding the maximal number of generations or by reaching a
+pre-defined threshold), we can perform a prediction (execution) of the fitted (evolved) model.
+
+Note that the algorithm contains a `best_of_run_` field. 
+
+According to sklearn convention the underscore character at the end of the variable indicates that it represents a state of the fitted model.
+
+We can check the performance of the model by using `classifier.predict` and computing the accuracy score
+between the predicted values and the actual values, using the test set.
+
+```python
     # check training set results
     print(f'\nbest pure fitness over training set: {algo.best_of_run_.get_pure_fitness()}')
 
