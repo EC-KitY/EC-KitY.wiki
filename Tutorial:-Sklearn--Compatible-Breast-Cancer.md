@@ -170,7 +170,7 @@ average size (the average tree size of the individuals)
 ```
 ### Runing the experiment
 ```python
-classifier = SkClassifier(algo)
+    classifier = SkClassifier(algo)
 
     # split brest cancer dataset to train and test set
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
