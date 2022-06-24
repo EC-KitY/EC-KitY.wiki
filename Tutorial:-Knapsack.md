@@ -125,9 +125,10 @@ After setting up the evolutionary algorithm, we can finally begin the run:
 ```
 
 ## Execution stage
-After the evolve stage has finished (by exceeding the maximal number of generations), we can show the best-of-run vector (solution) to check the evolutionary results:
+After the evolve stage has finished (by exceeding the maximal number of generations), we can execute the Algorithm and show the best-of-run vector (solution) to check the evolutionary results:
 ```python
-    algo.best_of_run.show()
+    # Execute (show) the best solution
+    print(algo.execute())
 ```
 
 # The Knapsack Evaluator
