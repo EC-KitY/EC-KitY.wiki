@@ -136,7 +136,7 @@ After the evolve stage has finished (by exceeding the maximal number of generati
     print(algo.execute())
 ```
 
-# The Knapsack Evaluator
+## The one Max Evaluator
 
 ## What is an Evaluator?
 Problem-specific fitness evaluation method.
