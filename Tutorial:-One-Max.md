@@ -44,7 +44,7 @@ algo = SimpleEvolution(
         max_workers=4,
         max_generation=500,
 
-        termination_checker=ThresholdFromTargetTerminationChecker(optimal=1000, threshold=0.001),
+        termination_checker=ThresholdFromTargetTerminationChecker(optimal=1000, threshold=0.0),
         statistics=BestAverageWorstStatistics()
     )
 ```
