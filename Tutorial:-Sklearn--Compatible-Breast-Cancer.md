@@ -175,7 +175,7 @@ and split our dataset into train set and test set, using the `train_test_split` 
 
 ```python
     # wrap the simple evolutionary algorithm with sklearn-compatible classifier
-    classifier = SkClassifier(algo)
+    classifier = SKClassifier(algo)
 
     # split breast cancer dataset to train and test set
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
