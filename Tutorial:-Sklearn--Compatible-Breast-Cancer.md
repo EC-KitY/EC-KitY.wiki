@@ -1,8 +1,8 @@
 ## Preview
-In this example we will solve the Breast Cancer classification problem using our library and Sickit Learn.
+In this example, we will solve the Breast Cancer classification problem using our library and Sickit Learn.
 
 ## Setting the experiment
-First, we need to import the components we want to use in our experiment.
+First, we must import the components we want to use in our experiment.
 If you are not familiar with the basics of evolutionary algorithms, here's a [short intro](https://drive.google.com/file/d/0B6G3tbmMcpR4WVBTeDhKa3NtQjg/view?resourcekey=0-zLNbQBpLQ7jC_HVVQGLrzA).
 
 ```python
@@ -11,7 +11,7 @@ from sklearn.datasets import load_breast_cancer
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 from eckity.algorithms.simple_evolution import SimpleEvolution
-from eckity.sklearn_compatible.sk_classifier import SkClassifier
+from eckity.sklearn_compatible.sk_classifier import SKClassifier
 from eckity.breeders.simple_breeder import SimpleBreeder
 from eckity.creators.gp_creators.ramped_hh import RampedHalfAndHalfCreator
 from eckity.genetic_encodings.gp.tree.functions import f_add, f_mul, f_sub, f_div, f_neg, f_sqrt, f_log, f_abs, f_inv, f_max, f_min
@@ -26,7 +26,7 @@ from eckity.termination_checkers.threshold_from_target_termination_checker impor
 # Adding your own functions
 from eckity.sklearn_compatible.classification_evaluator import ClassificationEvaluator
 ```
-Now we can create our experiment. First we define the **function set** and the **terminal set**.
+Now we can create our experiment. First, we define the **function set** and the **terminal set**.
 The function set is the set of all possible inner nodes of the tree, and the terminal set is the set of all the leaves in the tree.
 In addition we will create our dataset using sklearn.
 
@@ -95,7 +95,7 @@ Subpopulations but it is not needed in this case).
 ### Creating individuals
 We have chosen to use ramped-half-and-half trees with init depth of 2 to 4. We set the
 tree nodes' sets to be the ones we created before, and we added bloat control in order to
-limit the tree sizes. We added a bloat penalty in order to slow down tree growth, 
+limit the tree sizes. We added a bloat penalty to slow tree growth, 
 and we set our population to contain 1000 individuals.
 
 ```python
@@ -148,7 +148,7 @@ and our max number of worker nodes to compute the fitness values is 1.
 ```
 
 ### Termination condition and statistics
-We define max number of generations (iterations).
+We define the max number of generations (iterations).
 The Algorithm may terminate early upon reaching fitness value such that:
 `|current fitness - optimal_fitness| <= threshold`
 ```python
@@ -233,8 +233,8 @@ class ClassificationEvaluator(SimpleIndividualEvaluator):
 
         Parameters
         ----------
-        context: tuple. first element is a numpy array of size (n_samples, n_features),
-                        and the second element is a numpy array of size (n_samples, 1) or (n_samples,)
+        context: tuple. first element is a NumPy array of size (n_samples, n_features),
+                        and the second element is a NumPy array of size (n_samples, 1) or (n_samples,)
             X matrix and y vector, either (X_train, y_train) or (X_test, y_test), depending on the evolution stage
 
         Returns
