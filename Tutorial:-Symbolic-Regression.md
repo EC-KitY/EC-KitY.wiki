@@ -61,7 +61,7 @@ algo = SimpleEvolution(
                       operators_sequence=[
                           SubtreeCrossover(probability=0.9, arity=2),
                           SubtreeMutation(probability=0.2, arity=1),
-                          ErcMutation(probability=0.05, arity=1)
+                          ERCMutation(probability=0.05, arity=1)
                       ],
                       selection_methods=[
                           # (selection method, selection probability) tuple
@@ -123,7 +123,7 @@ Then, we defined genetic operators to be applied in each generation:
               operators_sequence=[
                   SubtreeCrossover(probability=0.9, arity=2),
                   SubtreeMutation(probability=0.2, arity=1),
-                  ErcMutation(probability=0.05, arity=1)],
+                  ERCMutation(probability=0.05, arity=1)],
               selection_methods=[
                   # (selection method, selection probability) tuple
                   (TournamentSelection(tournament_size=4, higher_is_better=False), 1)]
