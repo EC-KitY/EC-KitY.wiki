@@ -155,6 +155,6 @@ This evaluator summs the values if the vector.
 
 ```python
 class OneMaxEvaluator(SimpleIndividualEvaluator):
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
         return sum(individual.vector)
 ```
