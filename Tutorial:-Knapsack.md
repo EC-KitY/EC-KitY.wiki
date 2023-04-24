@@ -182,13 +182,13 @@ class KnapsackEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, which evaluates a fitness score for an individual.
+When defining an Evaluator for a certain problem, we must implement the `evaluate_individual` method, which evaluates a fitness score for an individual.
 
 For a given Individual (specifically in this case, a given GA vector), this Evaluator will compute the total value of the items
 in the bag.
 The fitness value will be the computed total value if the total weights of the items does not exceed `max_weight`, and minus infinity if it does exceed `max_weight`.
 ```python
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
         """
         Compute the fitness value of a given individual.
 
