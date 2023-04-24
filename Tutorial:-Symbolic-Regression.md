@@ -200,7 +200,7 @@ def _target_func(x, y, z):
 ```
 
 ### The Evaluator
-We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the evaluate_individual.
 We further create a DataFrame with 200 rows for the x, y, z parameters and the target function value:
 
 ```python
@@ -220,7 +220,7 @@ class SymbolicRegressionEvaluator(SimpleIndividualEvaluator):
 ```
 
 ### Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, which evaluates a fitness score for an individual.
+When defining an Evaluator for a certain problem, we must implement the `evaluate_individual` method, which evaluates a fitness score for an individual.
 
 We measure how close an individual is to the target function by calculating the mean absolute error between
 the target function score (_self.df[target]_) and the individual score (_individual.execute(x=x, y=y, z=z)_)
@@ -230,7 +230,7 @@ The _individual.execute_ function runs the tree recursively with the given param
 will return the individual function result.
 
 ```python
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
         x, y, z = self.df['x'], self.df['y'], self.df['z']
         return np.mean(np.abs(individual.execute(x=x, y=y, z=z) - self.df['target']))
 ```
