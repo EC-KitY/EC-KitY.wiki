@@ -257,7 +257,7 @@ The problem defined above is a sklearn-mode regression problem,
 so we will use a specific sklearn-compatible regression evaluator to compute the fitness of the individuals in this experiment.
 
 ## The Evaluator
-We extend the SimpleIndividualEvaluator, which means we will have to implement the `_evaluate_individual` method.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the `evaluate_individual` method.
 Instead of holding a dataframe (like in non-sklearn mode), we keep the `X` matrix and `y` vectors used in the training phase.
 
 Those parameters can be passed either in the constructor, or using the `set_context` method.
@@ -300,7 +300,7 @@ class RegressionEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating individuals
-We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual method.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the evaluate_individual method.
 
 We measure how close an individual is to the target function by calculating the mean absolute error between
 the y_train vector (`self.y`) and the individual score (`individual.execute(self.X)`)
@@ -308,7 +308,7 @@ on the given X_train.
 
 The `individual.execute` function executes the tree recursively with the given dataset.
 ```python
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
     """
     compute fitness value by computing the MAE between program tree execution result and y result vector
     
