@@ -246,7 +246,7 @@ class ClassificationEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating Individuals
-We extend the SimpleIndividualEvaluator, which means we will have to implement the _evaluate_individual method.
+We extend the SimpleIndividualEvaluator, which means we will have to implement the evaluate_individual method.
 
 We measure how close an individual is to the target function by calculating the mean absolute error between
 the true class score (`y_true=self.y`) and the individual score (`y_pred = self.classify_individual(individual))`).
@@ -258,7 +258,7 @@ The `individual.execute` function runs the tree recursively with the given param
 will return the individual function result.
 
 ```python
-def _evaluate_individual(self, individual):
+def evaluate_individual(self, individual):
     y_pred = self.classify_individual(individual)
     return accuracy_score(y_true=self.y, y_pred=y_pred)
 
