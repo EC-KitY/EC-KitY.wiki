@@ -287,13 +287,13 @@ class MuxEvaluator(SimpleIndividualEvaluator):
 ```
 
 ## Evaluating Individuals
-When defining an Evaluator for a certain problem, we must implement the `_evaluate_individual` method, which evaluates a fitness score for an individual.
+When defining an Evaluator for a certain problem, we must implement the `evaluate_individual` method, which evaluates a fitness score for an individual.
 
 For a given Individual (specifically in this case, a given GP tree), this Evaluator will execute it
 with all possible input combinations, then compare the results to the ideal Multiplexer gate.
 The fitness value will be the accuracy score of this comparison, ranging from 0 (all outputs differ) to 1 (exact same outputs).
 ```python
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
         """
         Compute the fitness value of a given individual.
 
