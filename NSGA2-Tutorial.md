@@ -168,7 +168,7 @@ Our evaluator extends the SimpleIndividualEvaluator class, thus computing each i
 
 ```python
 class NSGA2BasicTestEvaluator(SimpleIndividualEvaluator):
-    def _evaluate_individual(self, individual):
+    def evaluate_individual(self, individual):
         n = len(individual.vector)
         fit1 = 1 - math.exp(-sum([(x - 1 / math.sqrt(n)) ** 2 for x in individual.vector]))
         fit2 = 1 - math.exp(-sum([(x + 1 / math.sqrt(n)) ** 2 for x in individual.vector]))
