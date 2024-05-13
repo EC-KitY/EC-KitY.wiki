@@ -9,7 +9,7 @@ This executor computes fitness scores by creating multiple processes that can ru
 
 ## Thread Pool Executor
 This executor creates several threads for fitness computation. Due to Python's GIL (Global Interpreter Lock), only a single thread can be executed at a time.
-GIL is released by performing I/O operations (opening a file, reading from a socket, etc.), or by invoking  C functions such as in `Numpy`([NumPy vs GIL reference](https://superfastpython.com/numpy-vs-gil/))).
+GIL is released by performing I/O operations (opening a file, reading from a socket, etc.), or by invoking  C functions such as in `NumPy`([NumPy vs GIL reference](https://superfastpython.com/numpy-vs-gil/)).
 This executor should be used if your fitness function releases the GIL frequently.
 
 ## Max Workers
