@@ -13,7 +13,7 @@ GIL is released by performing I/O operations (opening a file, reading from a soc
 This executor should be used if your fitness function releases the GIL frequently.
 
 ## Max Workers
-The value of `max_workers` dictates the number of worker processes/threads created. Passing `None` will automatically assign the maximal number of processes (similarly to `n_jobs=-1` in `joblib`). In contrast, passing 1 will not create additional processes/threads. This is useful for cases where the fitness function is computed quickly and takes less time than the overhead of using additional processes/threads.
+The value of `max_workers` dictates the number of worker processes/threads created. Passing `None` will automatically assign the maximum possible number (similarly to `n_jobs=-1` in `joblib`). In contrast, passing 1 will not create additional processes/threads. This is useful for cases where the fitness function is computed quickly and takes less time than the overhead of using additional processes/threads.
 
 ## Usage
 Setting the desired Executor is done by passing the argument `executor` to the constructor of `SimpleEvolution`, as follows:
